@@ -1,36 +1,54 @@
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QLabel, QHBoxLayout, QWidget
+from PySide6.QtWidgets import (
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QSpacerItem,
+    QSizePolicy,
+)
 
 
-class Header(QWidget):
-
+class Header(QFrame):
     def __init__(self):
         super().__init__()
 
-        self.setFixedHeight(60)
+        self.setObjectName("Header")
+
+        self.setFixedHeight(70)
 
         layout = QHBoxLayout(self)
 
         layout.setContentsMargins(20, 10, 20, 10)
 
-        user = QLabel("محمد مختار")
+        # شعار البرنامج
+        title = QLabel("NEXARQ ERP")
+        title.setObjectName("AppTitle")
 
-        user.setStyleSheet("font-size:14px;")
+        # فاصل
+        spacer = QSpacerItem(
+            40,
+            20,
+            QSizePolicy.Expanding,
+            QSizePolicy.Minimum,
+        )
 
-        title = QLabel("نظام نيكسارك لإدارة المؤسسات")
+        # المستخدم
+        user = QLabel("مدير النظام")
+        user.setObjectName("UserName")
 
-        title.setAlignment(Qt.AlignCenter)
+        # زر تسجيل الخروج
+        logout = QPushButton("تسجيل الخروج")
+        logout.setObjectName("LogoutButton")
 
-        title.setStyleSheet("""
+        layout.addWidget(title)
 
-            font-size:20px;
-
-            font-weight:bold;
-
-        """)
+        layout.addItem(spacer)
 
         layout.addWidget(user)
 
-        layout.addStretch()
+        layout.addSpacing(15)
 
-        layout.addWidget(title)
+        layout.addWidget(logout)
+
+        layout.setAlignment(Qt.AlignVCenter)
